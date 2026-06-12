@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexShop — Premium E-Commerce</title>
+  <meta name="description" content="NexShop adalah marketplace premium dengan ribuan produk berkualitas. Belanja mudah, aman, dan terpercaya." />
+  <meta name="keywords" content="belanja online, marketplace, ecommerce, produk murah, promo" />
+  <meta name="author" content="NexShop" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nexshop.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NexShop — Premium E-Commerce" />
+  <meta property="og:description" content="Marketplace premium dengan ribuan produk berkualitas." />
+  <meta property="og:image" content="https://nexshop.github.io/images/og-image.jpg" />
+  <meta property="og:url" content="https://nexshop.github.io/" />
+  <meta property="og:site_name" content="NexShop" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NexShop — Premium E-Commerce" />
+  <meta name="twitter:description" content="Marketplace premium dengan ribuan produk berkualitas." />
+  <meta name="twitter:image" content="https://nexshop.github.io/images/og-image.jpg" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6C63FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NexShop" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "NexShop",
+    "url": "https://nexshop.github.io/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://nexshop.github.io/?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+  <!-- INSTALL BANNER -->
+  <div id="install-banner" class="install-banner hidden">
+    <div class="install-banner-content">
+      <span>📲 Install NexShop sebagai aplikasi!</span>
+      <div class="install-banner-actions">
+        <button id="install-btn" class="btn-install">Install</button>
+        <button id="install-dismiss" class="btn-dismiss">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner container">
+      <a href="#" class="logo" id="logo-link">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text" id="store-name-display">NexShop</span>
+      </a>
+
+      <div class="navbar-search">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Cari produk, merek, atau kategori..." autocomplete="off" />
+          <div id="search-suggestions" class="search-suggestions hidden"></div>
+        </div>
+      </div>
+
+      <nav class="navbar-actions">
+        <button class="nav-btn" id="btn-wishlist" title="Wishlist">
+          <span class="nav-icon">🤍</span>
+          <span class="nav-badge hidden" id="wishlist-count">0</span>
+        </button>
+        <button class="nav-btn" id="btn-cart" title="Keranjang">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-badge hidden" id="cart-count">0</span>
+        </button>
+        <div class="nav-user-area" id="nav-user-area">
+          <button class="btn-login-nav" id="btn-login-nav">Masuk</button>
+          <button class="btn-register-nav" id="btn-register-nav">Daftar</button>
+        </div>
+        <div class="nav-user-loggedin hidden" id="nav-user-loggedin">
+          <div class="user-avatar-nav" id="user-avatar-nav">
+            <img src="" alt="Avatar" id="nav-avatar-img" />
+            <span id="nav-username-display"></span>
+          </div>
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="#" class="dropdown-item" id="dd-profile">👤 Profil Saya</a>
+            <a href="#" class="dropdown-item" id="dd-orders">📦 Pesanan Saya</a>
+            <a href="#" class="dropdown-item" id="dd-wishlist">🤍 Wishlist</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item admin-only hidden" id="dd-admin">⚙️ Admin Panel</a>
+            <a href="#" class="dropdown-item" id="dd-logout">🚪 Keluar</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Category Nav -->
+    <div class="category-nav">
+      <div class="container">
+        <div class="category-nav-scroll" id="category-nav-scroll">
+          <button class="cat-pill active" data-cat="all">Semua</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active">
+
+      <!-- HERO BANNER CAROUSEL -->
+      <div class="banner-carousel" id="banner-carousel">
+        <div class="banner-track" id="banner-track"></div>
+        <div class="banner-dots" id="banner-dots"></div>
+        <button class="banner-arrow banner-prev" id="banner-prev">‹</button>
+        <button class="banner-arrow banner-next" id="banner-next">›</button>
+      </div>
+
+      <!-- FEATURES BAR -->
+      <div class="features-bar container">
+        <div class="feature-item">
+          <span class="feature-icon">🚚</span>
+          <div>
+            <strong>Gratis Ongkir</strong>
+            <small>Min. belanja Rp 100rb</small>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <div>
+            <strong>Pembayaran Aman</strong>
+            <small>100% terenkripsi</small>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">↩️</span>
+          <div>
+            <strong>Mudah Return</strong>
+            <small>7 hari pengembalian</small>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💬</span>
+          <div>
+            <strong>24/7 Support</strong>
+            <small>Siap membantu Anda</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- VOUCHER STRIP -->
+      <div class="voucher-strip container">
+        <div class="voucher-strip-label">🎫 Voucher Hari Ini:</div>
+        <div class="voucher-list" id="voucher-strip-list"></div>
+      </div>
+
+      <!-- FLASH SALE -->
+      <section class="section-block container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⚡ Flash Sale</h2>
+            <p class="section-subtitle">Berakhir dalam</p>
+          </div>
+          <div class="flash-timer" id="flash-timer">
+            <span class="timer-box" id="ft-h">00</span>:
+            <span class="timer-box" id="ft-m">00</span>:
+            <span class="timer-box" id="ft-s">00</span>
+          </div>
+          <a href="#" class="see-all" id="flash-see-all">Lihat Semua →</a>
+        </div>
+        <div class="products-grid skeleton-grid" id="flash-products"></div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="section-block container">
+        <div class="section-header">
+          <h2 class="section-title">🗂️ Kategori Pilihan</h2>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section-block container">
+        <div class="section-header">
+          <h2 class="section-title">⭐ Produk Unggulan</h2>
+          <a href="#" class="see-all" id="featured-see-all">Lihat Semua →</a>
+        </div>
+        <div class="products-grid skeleton-grid" id="featured-products"></div>
+      </section>
+
+      <!-- NEW ARRIVALS -->
+      <section class="section-block container">
+        <div class="section-header">
+          <h2 class="section-title">🆕 Produk Terbaru</h2>
+          <a href="#" class="see-all" id="new-see-all">Lihat Semua →</a>
+        </div>
+        <div class="products-grid skeleton-grid" id="new-products"></div>
+      </section>
+
+    </section>
+
+    <!-- CATALOG PAGE -->
+    <section id="page-catalog" class="page hidden">
+      <div class="container">
+        <div class="catalog-layout">
+          <aside class="catalog-sidebar" id="catalog-sidebar">
+            <div class="sidebar-card">
+              <h3 class="sidebar-title">Filter Produk</h3>
+
+              <div class="filter-group">
+                <label class="filter-label">Kategori</label>
+                <div id="filter-categories" class="filter-options"></div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Rentang Harga</label>
+                <div class="price-range">
+                  <input type="number" id="price-min" placeholder="Min" class="price-input" />
+                  <span>—</span>
+                  <input type="number" id="price-max" placeholder="Max" class="price-input" />
+                </div>
+                <button class="btn-filter-apply" id="apply-price-filter">Terapkan</button>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Rating Minimum</label>
+                <div class="rating-filter" id="rating-filter">
+                  <button class="rating-btn active" data-rating="0">Semua</button>
+                  <button class="rating-btn" data-rating="4">4★ ke atas</button>
+                  <button class="rating-btn" data-rating="3">3★ ke atas</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <label class="filter-label">Urutkan</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="default">Default</option>
+                  <option value="price-low">Harga: Rendah ke Tinggi</option>
+                  <option value="price-high">Harga: Tinggi ke Rendah</option>
+                  <option value="rating">Rating Tertinggi</option>
+                  <option value="newest">Terbaru</option>
+                  <option value="popular">Terpopuler</option>
+                </select>
+              </div>
+
+              <button class="btn-reset-filter" id="reset-filter">Reset Filter</button>
+            </div>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-header">
+              <h2 id="catalog-title">Semua Produk</h2>
+              <span id="catalog-count" class="catalog-count">0 produk</span>
+              <button class="mobile-filter-toggle" id="mobile-filter-toggle">⚙️ Filter</button>
+            </div>
+            <div class="products-grid" id="catalog-products"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL PAGE -->
+    <section id="page-product" class="page hidden">
+      <div class="container">
+        <div class="breadcrumb" id="product-breadcrumb"></div>
+        <div class="product-detail-layout">
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <img src="" alt="" id="gallery-main-img" loading="lazy" />
+              <div class="gallery-zoom-hint">🔍 Klik untuk zoom</div>
+            </div>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+          </div>
+          <div class="product-info">
+            <div class="product-badges" id="product-badges"></div>
+            <h1 class="product-title" id="detail-title"></h1>
+            <div class="product-rating-row" id="detail-rating-row"></div>
+            <div class="product-price-box">
+              <span class="price-current" id="detail-price"></span>
+              <span class="price-original hidden" id="detail-price-original"></span>
+              <span class="price-discount hidden" id="detail-discount-badge"></span>
+            </div>
+            <p class="product-description" id="detail-description"></p>
+            <div class="product-meta" id="detail-meta"></div>
+            <div class="product-actions">
+              <div class="qty-control">
+                <button class="qty-btn" id="qty-minus">−</button>
+                <span id="qty-value">1</span>
+                <button class="qty-btn" id="qty-plus">+</button>
+              </div>
+              <button class="btn-primary btn-addcart" id="btn-add-cart-detail">🛒 Tambah ke Keranjang</button>
+              <button class="btn-wishlist-detail" id="btn-wishlist-detail">🤍</button>
+            </div>
+            <div class="share-row">
+              <span>Bagikan:</span>
+              <button class="share-btn" onclick="shareProduct('wa')">💬 WA</button>
+              <button class="share-btn" onclick="shareProduct('copy')">🔗 Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="product-tabs">
+          <div class="tab-nav">
+            <button class="tab-btn active" data-tab="description">Deskripsi</button>
+            <button class="tab-btn" data-tab="reviews">Ulasan (<span id="review-count">0</span>)</button>
+            <button class="tab-btn" data-tab="shipping">Pengiriman</button>
+          </div>
+          <div class="tab-content active" id="tab-description">
+            <p id="tab-description-text"></p>
+          </div>
+          <div class="tab-content hidden" id="tab-reviews">
+            <div class="review-summary" id="review-summary"></div>
+            <div class="review-list" id="review-list"></div>
+            <div class="review-form-wrapper">
+              <h3>Tulis Ulasan</h3>
+              <div class="star-input" id="star-input">
+                <span class="star-option" data-val="1">★</span>
+                <span class="star-option" data-val="2">★</span>
+                <span class="star-option" data-val="3">★</span>
+                <span class="star-option" data-val="4">★</span>
+                <span class="star-option" data-val="5">★</span>
+              </div>
+              <textarea id="review-text" placeholder="Ceritakan pengalaman Anda dengan produk ini..." class="review-textarea"></textarea>
+              <button class="btn-primary" id="btn-submit-review">Kirim Ulasan</button>
+            </div>
+          </div>
+          <div class="tab-content hidden" id="tab-shipping">
+            <div class="shipping-info">
+              <div class="shipping-item">🚚 <strong>Reguler:</strong> 2–5 hari kerja (Rp 9.000)</div>
+              <div class="shipping-item">⚡ <strong>Express:</strong> 1–2 hari kerja (Rp 19.000)</div>
+              <div class="shipping-item">🏍️ <strong>Same Day:</strong> Di hari yang sama (Rp 25.000)</div>
+              <div class="shipping-item">✅ <strong>Gratis Ongkir:</strong> Min. pembelian Rp 100.000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RELATED PRODUCTS -->
+        <section class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">🔗 Produk Terkait</h2>
+          </div>
+          <div class="products-grid" id="related-products"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="page-cart" class="page hidden">
+      <div class="container">
+        <h2 class="page-title">🛒 Keranjang Belanja</h2>
+        <div class="cart-layout">
+          <div class="cart-items" id="cart-items"></div>
+          <div class="cart-summary" id="cart-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="page-checkout" class="page hidden">
+      <div class="container">
+        <h2 class="page-title">💳 Checkout</h2>
+        <div class="checkout-layout">
+          <div class="checkout-form-area">
+            <div class="checkout-card">
+              <h3>Alamat Pengiriman</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nama Lengkap *</label>
+                  <input type="text" id="co-name" class="form-input" placeholder="Nama penerima" />
+                </div>
+                <div class="form-group">
+                  <label>Nomor HP *</label>
+                  <input type="tel" id="co-phone" class="form-input" placeholder="08××××××××××" />
+                </div>
+                <div class="form-group full">
+                  <label>Alamat Lengkap *</label>
+                  <textarea id="co-address" class="form-input" placeholder="Jalan, nomor rumah, RT/RW..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Kota *</label>
+                  <input type="text" id="co-city" class="form-input" placeholder="Nama kota" />
+                </div>
+                <div class="form-group">
+                  <label>Kode Pos *</label>
+                  <input type="text" id="co-zip" class="form-input" placeholder="12345" />
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h3>Metode Pengiriman</h3>
+              <div class="shipping-options" id="shipping-options">
+                <label class="shipping-option">
+                  <input type="radio" name="shipping" value="regular" checked />
+                  <div class="shipping-option-info">
+                    <strong>Reguler (2–5 hari)</strong>
+                    <small>Rp 9.000</small>
+                  </div>
+                </label>
+                <label class="shipping-option">
+                  <input type="radio" name="shipping" value="express" />
+                  <div class="shipping-option-info">
+                    <strong>Express (1–2 hari)</strong>
+                    <small>Rp 19.000</small>
+                  </div>
+                </label>
+                <label class="shipping-option">
+                  <input type="radio" name="shipping" value="free" />
+                  <div class="shipping-option-info">
+                    <strong>Gratis Ongkir ✅</strong>
+                    <small>Rp 0</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h3>Metode Pembayaran</h3>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="transfer" checked />
+                  <span>🏦 Transfer Bank</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="ewallet" />
+                  <span>💰 E-Wallet (GoPay/OVO/Dana)</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod" />
+                  <span>🤝 Bayar di Tempat (COD)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-card">
+              <h3>Kode Voucher</h3>
+              <div class="voucher-input-row">
+                <input type="text" id="voucher-code-input" class="form-input" placeholder="Masukkan kode voucher" />
+                <button class="btn-apply-voucher" id="btn-apply-voucher">Pakai</button>
+              </div>
+              <div id="voucher-result" class="voucher-result hidden"></div>
+            </div>
+          </div>
+
+          <div class="checkout-summary">
+            <div class="checkout-card">
+              <h3>Ringkasan Pesanan</h3>
+              <div id="checkout-items-list"></div>
+              <div class="checkout-totals" id="checkout-totals"></div>
+              <button class="btn-primary btn-place-order" id="btn-place-order">🛍️ Buat Pesanan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="page-orders" class="page hidden">
+      <div class="container">
+        <h2 class="page-title">📦 Pesanan Saya</h2>
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- WISHLIST PAGE -->
+    <section id="page-wishlist" class="page hidden">
+      <div class="container">
+        <h2 class="page-title">🤍 Wishlist Saya</h2>
+        <div class="products-grid" id="wishlist-products"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE PAGE -->
+    <section id="page-profile" class="page hidden">
+      <div class="container">
+        <div class="profile-layout">
+          <div class="profile-sidebar">
+            <div class="profile-card-user">
+              <div class="profile-avatar-wrapper">
+                <img src="" alt="Avatar" id="profile-avatar-img" />
+                <button class="profile-avatar-edit" id="profile-avatar-edit">📷</button>
+                <input type="file" id="profile-avatar-file" accept="image/*" class="hidden" />
+              </div>
+              <h3 id="profile-name-display"></h3>
+              <p id="profile-email-display"></p>
+              <span class="profile-badge" id="profile-role-badge">Member</span>
+            </div>
+            <nav class="profile-nav">
+              <button class="profile-nav-btn active" data-profile-tab="info">👤 Info Pribadi</button>
+              <button class="profile-nav-btn" data-profile-tab="orders">📦 Pesanan</button>
+              <button class="profile-nav-btn" data-profile-tab="wishlist">🤍 Wishlist</button>
+              <button class="profile-nav-btn" data-profile-tab="security">🔒 Keamanan</button>
+            </nav>
+          </div>
+          <div class="profile-content">
+            <div class="profile-tab active" id="profile-tab-info">
+              <h3>Informasi Pribadi</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nama Lengkap</label>
+                  <input type="text" id="edit-name" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="edit-email" class="form-input" disabled />
+                </div>
+                <div class="form-group">
+                  <label>Nomor HP</label>
+                  <input type="tel" id="edit-phone" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label>Tanggal Lahir</label>
+                  <input type="date" id="edit-dob" class="form-input" />
+                </div>
+                <div class="form-group full">
+                  <label>Alamat</label>
+                  <textarea id="edit-address" class="form-input" rows="3"></textarea>
+                </div>
+              </div>
+              <button class="btn-primary" id="btn-save-profile">💾 Simpan Perubahan</button>
+            </div>
+            <div class="profile-tab hidden" id="profile-tab-orders">
+              <h3>Riwayat Pesanan</h3>
+              <div id="profile-orders-list"></div>
+            </div>
+            <div class="profile-tab hidden" id="profile-tab-wishlist">
+              <h3>Wishlist Saya</h3>
+              <div class="products-grid" id="profile-wishlist-grid"></div>
+            </div>
+            <div class="profile-tab hidden" id="profile-tab-security">
+              <h3>Keamanan Akun</h3>
+              <div class="form-group">
+                <label>Password Baru</label>
+                <input type="password" id="new-password" class="form-input" placeholder="Min. 6 karakter" />
+              </div>
+              <div class="form-group">
+                <label>Konfirmasi Password</label>
+                <input type="password" id="confirm-password" class="form-input" placeholder="Ulangi password" />
+              </div>
+              <button class="btn-primary" id="btn-change-password">🔒 Ganti Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PAGE -->
+    <section id="page-admin" class="page hidden">
+      <div class="container">
+        <h2 class="page-title">⚙️ Admin Panel</h2>
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-admin-tab="dashboard">📊 Dashboard</button>
+          <button class="admin-tab-btn" data-admin-tab="products">📦 Produk</button>
+          <button class="admin-tab-btn" data-admin-tab="orders">🧾 Pesanan</button>
+          <button class="admin-tab-btn" data-admin-tab="banners">🖼️ Banner</button>
+          <button class="admin-tab-btn" data-admin-tab="vouchers">🎫 Voucher</button>
+          <button class="admin-tab-btn" data-admin-tab="settings">⚙️ Pengaturan</button>
+          <button class="admin-tab-btn" data-admin-tab="importexport">📤 Import/Export</button>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div class="admin-tab-content active" id="admin-tab-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">💰</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-revenue">Rp 0</div>
+                <div class="stat-label">Total Pendapatan</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📦</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-orders">0</div>
+                <div class="stat-label">Total Pesanan</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-users">0</div>
+                <div class="stat-label">Pengunjung (Sim.)</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🛍️</div>
+              <div class="stat-info">
+                <div class="stat-value" id="stat-products">0</div>
+                <div class="stat-label">Total Produk</div>
+              </div>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3>Grafik Penjualan (7 Hari)</h3>
+              <canvas id="sales-chart"></canvas>
+            </div>
+            <div class="chart-card">
+              <h3>Kategori Terlaris</h3>
+              <canvas id="category-chart"></canvas>
+            </div>
+          </div>
+          <div class="admin-tables-grid">
+            <div class="admin-table-card">
+              <h3>🔥 Produk Terlaris</h3>
+              <div id="admin-bestsellers"></div>
+            </div>
+            <div class="admin-table-card">
+              <h3>👀 Paling Banyak Dilihat</h3>
+              <div id="admin-most-viewed"></div>
+            </div>
+            <div class="admin-table-card">
+              <h3>🤍 Paling Banyak Diwishlist</h3>
+              <div id="admin-most-wishlisted"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-products">
+          <div class="admin-toolbar">
+            <button class="btn-primary" id="btn-add-product">+ Tambah Produk</button>
+            <input type="text" id="admin-search-product" class="form-input" placeholder="Cari produk..." style="width:250px" />
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table" id="admin-products-table">
+              <thead>
+                <tr>
+                  <th>Gambar</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Rating</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ORDERS TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-orders">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr><th>ID</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BANNERS TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-banners">
+          <div class="admin-toolbar">
+            <button class="btn-primary" id="btn-add-banner">+ Tambah Banner</button>
+          </div>
+          <div id="admin-banners-list" class="banners-admin-list"></div>
+        </div>
+
+        <!-- VOUCHERS TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-vouchers">
+          <div class="admin-toolbar">
+            <button class="btn-primary" id="btn-add-voucher">+ Tambah Voucher</button>
+          </div>
+          <div id="admin-vouchers-list" class="vouchers-admin-list"></div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-settings">
+          <div class="settings-card">
+            <h3>Pengaturan Toko</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nama Toko</label>
+                <input type="text" id="setting-store-name" class="form-input" />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Toko</label>
+                <input type="text" id="setting-whatsapp" class="form-input" placeholder="628xxxxxxxxxx" />
+              </div>
+              <div class="form-group full">
+                <label>Alamat Toko</label>
+                <textarea id="setting-address" class="form-input" rows="3"></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Deskripsi Toko</label>
+                <textarea id="setting-description" class="form-input" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Logo URL</label>
+                <input type="text" id="setting-logo" class="form-input" placeholder="https://..." />
+              </div>
+            </div>
+            <button class="btn-primary" id="btn-save-settings">💾 Simpan Pengaturan</button>
+          </div>
+        </div>
+
+        <!-- IMPORT/EXPORT TAB -->
+        <div class="admin-tab-content hidden" id="admin-tab-importexport">
+          <div class="ie-grid">
+            <div class="ie-card">
+              <h3>📤 Export</h3>
+              <p>Download semua data produk dalam format JSON.</p>
+              <button class="btn-primary" id="btn-export-products">Export Produk (JSON)</button>
+              <button class="btn-secondary" id="btn-backup-ls" style="margin-top:8px">Backup Local Storage</button>
+            </div>
+            <div class="ie-card">
+              <h3>📥 Import</h3>
+              <p>Upload file JSON untuk mengimpor produk.</p>
+              <input type="file" id="import-file" accept=".json" class="hidden" />
+              <button class="btn-primary" id="btn-import-products">Import Produk (JSON)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATIC PAGES -->
+    <section id="page-about" class="page hidden">
+      <div class="container static-page">
+        <h1>Tentang Kami</h1>
+        <p>NexShop adalah marketplace premium yang didirikan pada tahun 2023 dengan misi menghubungkan penjual dan pembeli di seluruh Indonesia. Kami berkomitmen untuk memberikan pengalaman belanja online yang mudah, aman, dan menyenangkan.</p>
+        <div class="about-values">
+          <div class="value-card"><span>🎯</span><h3>Misi Kami</h3><p>Menjadi marketplace paling terpercaya di Indonesia dengan layanan terbaik untuk semua kalangan.</p></div>
+          <div class="value-card"><span>👁️</span><h3>Visi Kami</h3><p>Transformasi digital perdagangan Indonesia yang inklusif dan berkelanjutan.</p></div>
+          <div class="value-card"><span>💎</span><h3>Nilai Kami</h3><p>Kejujuran, inovasi, dan kepuasan pelanggan adalah fondasi setiap keputusan kami.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-contact" class="page hidden">
+      <div class="container static-page">
+        <h1>Hubungi Kami</h1>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item"><span>📧</span><div><strong>Email</strong><p>support@nexshop.id</p></div></div>
+            <div class="contact-item"><span>📞</span><div><strong>Telepon</strong><p>+6257-9379-3829NEX-SHOP</p></div></div>
+            <div class="contact-item"><span>📍</span><div><strong>Alamat</strong><p id="contact-address-display">Jl. Raya Luragung No. 25, Kuningan</p></div></div>
+            <div class="contact-item"><span>🕒</span><div><strong>Jam Operasional</strong><p>Senin – Sabtu, 08.00 – 21.00 WIB</p></div></div>
+          </div>
+          <div class="contact-form-card">
+            <h3>Kirim Pesan</h3>
+            <div class="form-group"><label>Nama</label><input type="text" id="contact-name" class="form-input" /></div>
+            <div class="form-group"><label>Email</label><input type="email" id="contact-email" class="form-input" /></div>
+            <div class="form-group"><label>Pesan</label><textarea id="contact-message" class="form-input" rows="5"></textarea></div>
+            <button class="btn-primary" id="btn-send-contact">📨 Kirim Pesan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-faq" class="page hidden">
+      <div class="container static-page">
+        <h1>FAQ — Pertanyaan Umum</h1>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <section id="page-privacy" class="page hidden">
+      <div class="container static-page">
+        <h1>Kebijakan Privasi</h1>
+        <div class="policy-content">
+          <h2>1. Informasi yang Kami Kumpulkan</h2>
+          <p>Kami mengumpulkan informasi yang Anda berikan saat mendaftar, melakukan pembelian, atau menghubungi layanan pelanggan kami.</p>
+          <h2>2. Penggunaan Informasi</h2>
+          <p>Informasi Anda digunakan untuk memproses pesanan, mengirimkan notifikasi, meningkatkan layanan, dan keperluan keamanan.</p>
+          <h2>3. Keamanan Data</h2>
+          <p>Kami menggunakan enkripsi SSL dan langkah-langkah keamanan industri terdepan untuk melindungi data Anda.</p>
+          <h2>4. Cookie</h2>
+          <p>Website ini menggunakan cookie untuk meningkatkan pengalaman pengguna. Anda dapat menonaktifkan cookie di pengaturan browser.</p>
+          <h2>5. Hak Pengguna</h2>
+          <p>Anda berhak mengakses, memperbarui, atau menghapus data pribadi Anda kapan saja melalui halaman profil.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-terms" class="page hidden">
+      <div class="container static-page">
+        <h1>Syarat & Ketentuan</h1>
+        <div class="policy-content">
+          <h2>1. Penerimaan Syarat</h2>
+          <p>Dengan menggunakan NexShop, Anda setuju untuk terikat oleh syarat dan ketentuan ini.</p>
+          <h2>2. Akun Pengguna</h2>
+          <p>Anda bertanggung jawab untuk menjaga kerahasiaan kata sandi akun Anda dan semua aktivitas yang terjadi di akun Anda.</p>
+          <h2>3. Transaksi</h2>
+          <p>Semua transaksi yang dilakukan di NexShop tunduk pada kebijakan dan prosedur kami.</p>
+          <h2>4. Larangan</h2>
+          <p>Dilarang melakukan penipuan, spam, atau aktivitas ilegal lainnya di platform kami.</p>
+          <h2>5. Perubahan Syarat</h2>
+          <p>Kami berhak mengubah syarat ini kapan saja. Perubahan akan diinformasikan melalui email atau notifikasi di website.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER SUCCESS PAGE -->
+    <section id="page-order-success" class="page hidden">
+      <div class="container">
+        <div class="success-page">
+          <div class="success-animation">✅</div>
+          <h2>Pesanan Berhasil!</h2>
+          <p>Terima kasih telah berbelanja di NexShop. Pesanan Anda sedang diproses.</p>
+          <div class="success-order-id">ID Pesanan: <strong id="success-order-id"></strong></div>
+          <div class="success-actions">
+            <button class="btn-primary" onclick="navigate('orders')">📦 Lihat Pesanan</button>
+            <button class="btn-secondary" onclick="navigate('home')">🏠 Kembali Berbelanja</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main container">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span>⚡</span>
+          <span id="footer-store-name">NexShop</span>
+        </div>
+        <p id="footer-description">Marketplace premium dengan ribuan produk berkualitas. Belanja mudah, aman, terpercaya.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <a href="#" onclick="navigate('about')">Tentang Kami</a>
+          <a href="#" onclick="navigate('contact')">Hubungi Kami</a>
+          <a href="#" onclick="navigate('faq')">FAQ</a>
+          <a href="#" onclick="navigate('catalog')">Katalog Produk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#" onclick="navigate('privacy')">Kebijakan Privasi</a>
+          <a href="#" onclick="navigate('terms')">Syarat & Ketentuan</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori</h4>
+          <div id="footer-categories"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>© 2025 <span id="footer-store-name-2">NexShop</span>. Semua hak dilindungi.</p>
+      <div class="payment-methods">
+        <span class="payment-badge">💳 VISA</span>
+        <span class="payment-badge">🏦 BCA</span>
+        <span class="payment-badge">💰 GoPay</span>
+        <span class="payment-badge">💸 OVO</span>
+        <span class="payment-badge">💵 Dana</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTTOM NAV (Mobile) -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-btn" onclick="navigate('home')">
+      <span>🏠</span><small>Beranda</small>
+    </button>
+    <button class="bottom-nav-btn" onclick="navigate('catalog')">
+      <span>🗂️</span><small>Katalog</small>
+    </button>
+    <button class="bottom-nav-btn" onclick="openCart()">
+      <span style="position:relative">🛒<span class="bottom-badge hidden" id="bottom-cart-count"></span></span>
+      <small>Keranjang</small>
+    </button>
+    <button class="bottom-nav-btn" onclick="navigate('wishlist')">
+      <span>🤍</span><small>Wishlist</small>
+    </button>
+    <button class="bottom-nav-btn" id="bottom-profile-btn">
+      <span>👤</span><small>Akun</small>
+    </button>
+  </nav>
+
+  <!-- FLOATING BUTTONS -->
+  <button class="fab-whatsapp" id="fab-whatsapp" title="Chat WhatsApp">💬</button>
+  <button class="fab-top" id="fab-top" title="Kembali ke atas" style="opacity:0;pointer-events:none">⬆</button>
+
+  <!-- MODALS -->
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay hidden" id="modal-login">
+    <div class="modal-box">
+      <button class="modal-close" data-modal="modal-login">✕</button>
+      <div class="modal-auth-header">
+        <span class="modal-logo">⚡</span>
+        <h2>Selamat Datang</h2>
+        <p>Masuk ke akun NexShop Anda</p>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" class="form-input" placeholder="email@contoh.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="Min. 6 karakter" />
+      </div>
+      <div id="login-error" class="form-error hidden"></div>
+      <button class="btn-primary btn-full" id="btn-do-login">Masuk</button>
+      <p class="auth-switch">Belum punya akun? <a href="#" id="switch-to-register">Daftar sekarang</a></p>
+      <div class="auth-demo">
+        <p><strong>Demo Admin:</strong> admin@nexshop.id / admin123</p>
+        <p><strong>Demo User:</strong> user@nexshop.id / user123</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay hidden" id="modal-register">
+    <div class="modal-box">
+      <button class="modal-close" data-modal="modal-register">✕</button>
+      <div class="modal-auth-header">
+        <span class="modal-logo">⚡</span>
+        <h2>Buat Akun Baru</h2>
+        <p>Bergabung dengan jutaan pembeli di NexShop</p>
+      </div>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="reg-name" class="form-input" placeholder="Nama lengkap Anda" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" class="form-input" placeholder="email@contoh.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" class="form-input" placeholder="Min. 6 karakter" />
+      </div>
+      <div class="form-group">
+        <label>Konfirmasi Password</label>
+        <input type="password" id="reg-confirm" class="form-input" placeholder="Ulangi password" />
+      </div>
+      <div id="reg-error" class="form-error hidden"></div>
+      <button class="btn-primary btn-full" id="btn-do-register">Daftar Sekarang</button>
+      <p class="auth-switch">Sudah punya akun? <a href="#" id="switch-to-login">Masuk di sini</a></p>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-overlay hidden" id="modal-quickview">
+    <div class="modal-box modal-quickview-box">
+      <button class="modal-close" data-modal="modal-quickview">✕</button>
+      <div class="quickview-layout">
+        <div class="quickview-img-wrapper">
+          <img src="" alt="" id="qv-img" loading="lazy" />
+        </div>
+        <div class="quickview-info">
+          <div class="product-badges" id="qv-badges"></div>
+          <h3 id="qv-title"></h3>
+          <div id="qv-rating"></div>
+          <div class="price-row">
+            <span class="price-current" id="qv-price"></span>
+            <span class="price-original hidden" id="qv-price-original"></span>
+          </div>
+          <p id="qv-description" class="qv-desc"></p>
+          <div class="product-actions">
+            <div class="qty-control">
+              <button class="qty-btn" id="qv-qty-minus">−</button>
+              <span id="qv-qty">1</span>
+              <button class="qty-btn" id="qv-qty-plus">+</button>
+            </div>
+            <button class="btn-primary" id="qv-add-cart">🛒 Tambah ke Keranjang</button>
+          </div>
+          <button class="btn-secondary btn-full" id="qv-view-detail" style="margin-top:8px">Lihat Detail Produk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT FORM MODAL (Admin) -->
+  <div class="modal-overlay hidden" id="modal-product-form">
+    <div class="modal-box modal-large">
+      <button class="modal-close" data-modal="modal-product-form">✕</button>
+      <h2 id="product-form-title">Tambah Produk</h2>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Nama Produk *</label>
+          <input type="text" id="pf-name" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Kategori *</label>
+          <select id="pf-category" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label>Harga *</label>
+          <input type="number" id="pf-price" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Harga Asli (coret)</label>
+          <input type="number" id="pf-original-price" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Stok *</label>
+          <input type="number" id="pf-stock" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Merek</label>
+          <input type="text" id="pf-brand" class="form-input" />
+        </div>
+        <div class="form-group full">
+          <label>Deskripsi *</label>
+          <textarea id="pf-description" class="form-input" rows="4"></textarea>
+        </div>
+        <div class="form-group full">
+          <label>URL Gambar Utama *</label>
+          <input type="text" id="pf-image" class="form-input" placeholder="https://..." />
+        </div>
+        <div class="form-group full">
+          <label>Galeri Gambar (pisahkan dengan koma)</label>
+          <input type="text" id="pf-gallery" class="form-input" placeholder="https://img1.jpg, https://img2.jpg" />
+        </div>
+        <div class="form-group">
+          <label>Tag (pisahkan koma)</label>
+          <input type="text" id="pf-tags" class="form-input" placeholder="flash-sale, featured, new" />
+        </div>
+        <input type="hidden" id="pf-id" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-modal="modal-product-form">Batal</button>
+        <button class="btn-primary" id="btn-save-product">💾 Simpan Produk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER FORM MODAL (Admin) -->
+  <div class="modal-overlay hidden" id="modal-banner-form">
+    <div class="modal-box">
+      <button class="modal-close" data-modal="modal-banner-form">✕</button>
+      <h2 id="banner-form-title">Tambah Banner</h2>
+      <div class="form-group">
+        <label>Judul Banner</label>
+        <input type="text" id="bf-title" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>Subtitle</label>
+        <input type="text" id="bf-subtitle" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>URL Gambar</label>
+        <input type="text" id="bf-image" class="form-input" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label>Warna Latar (gradient)</label>
+        <input type="text" id="bf-color" class="form-input" placeholder="linear-gradient(135deg, #6C63FF, #FF6584)" />
+      </div>
+      <div class="form-group">
+        <label>Teks Tombol</label>
+        <input type="text" id="bf-btn-text" class="form-input" placeholder="Belanja Sekarang" />
+      </div>
+      <div class="form-group">
+        <label>Link Tombol</label>
+        <input type="text" id="bf-btn-link" class="form-input" placeholder="catalog" />
+      </div>
+      <input type="hidden" id="bf-id" />
+      <div class="modal-footer">
+        <button class="btn-secondary" data-modal="modal-banner-form">Batal</button>
+        <button class="btn-primary" id="btn-save-banner">💾 Simpan Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOUCHER FORM MODAL (Admin) -->
+  <div class="modal-overlay hidden" id="modal-voucher-form">
+    <div class="modal-box">
+      <button class="modal-close" data-modal="modal-voucher-form">✕</button>
+      <h2>Tambah Voucher</h2>
+      <div class="form-group">
+        <label>Kode Voucher *</label>
+        <input type="text" id="vf-code" class="form-input" placeholder="DISKON10" />
+      </div>
+      <div class="form-group">
+        <label>Tipe Diskon</label>
+        <select id="vf-type" class="form-input">
+          <option value="percent">Persen (%)</option>
+          <option value="nominal">Nominal (Rp)</option>
+          <option value="freeship">Gratis Ongkir</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nilai Diskon</label>
+        <input type="number" id="vf-value" class="form-input" placeholder="10" />
+      </div>
+      <div class="form-group">
+        <label>Min. Pembelian</label>
+        <input type="number" id="vf-min" class="form-input" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label>Berlaku Hingga</label>
+        <input type="date" id="vf-expiry" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <input type="text" id="vf-desc" class="form-input" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-modal="modal-voucher-form">Batal</button>
+        <button class="btn-primary" id="btn-save-voucher">💾 Simpan Voucher</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE ZOOM MODAL -->
+  <div class="modal-overlay hidden" id="modal-zoom">
+    <div class="zoom-modal-inner" id="zoom-modal-inner">
+      <button class="modal-close" data-modal="modal-zoom" style="color:#fff;z-index:10;position:absolute;top:16px;right:16px;">✕</button>
+      <img src="" alt="" id="zoom-img" />
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="modal-overlay hidden" id="modal-confirm">
+    <div class="modal-box modal-confirm-box">
+      <div class="confirm-icon">⚠️</div>
+      <h3 id="confirm-title">Konfirmasi</h3>
+      <p id="confirm-message">Apakah Anda yakin?</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirm-cancel">Batal</button>
+        <button class="btn-danger" id="confirm-ok">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="sw-register.js"></script>
+  <script src="sw.js"></script>
+</body>
+</html>

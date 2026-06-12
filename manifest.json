@@ -1,0 +1,40 @@
+{
+  "name": "NexShop — Premium E-Commerce",
+  "short_name": "NexShop",
+  "description": "Marketplace premium dengan ribuan produk berkualitas. Belanja mudah, aman, terpercaya.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F8FC",
+  "theme_color": "#6C63FF",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iOTYiIGZpbGw9IiM2QzYzRkYiLz48dGV4dCB4PSI5NiIgeT0iMTIwIiBmb250LXNpemU9IjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj7imKc8L3RleHQ+PC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiM2QzYzRkYiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1zaXplPSIyMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPuKYpzwvdGV4dD48L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Katalog Produk",
+      "url": "./?page=catalog",
+      "description": "Lihat semua produk"
+    },
+    {
+      "name": "Keranjang",
+      "url": "./?page=cart",
+      "description": "Lihat keranjang belanja"
+    }
+  ],
+  "screenshots": [],
+  "categories": ["shopping", "lifestyle"]
+}
